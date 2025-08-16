@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kierunek Gry UNO</title>
+    <style>
+        /* CSS osadzony w pliku HTML */
+        html, body {
+            height: 100%;
+            margin: 0;
+            font-family: sans-serif;
+            background-color: #f0f2f5;
+        }
+
+        /* Kontener do centrowania zawartości */
+        .container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            text-align: center;
+        }
+
+        /* Stylizacja samej ikonki, która jest przyciskiem */
+        #direction-icon {
+            font-size: 15rem; /* Bardzo duży rozmiar ikonki */
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 20px;
+            /* Płynne przejście przy kliknięciu dla lepszego efektu */
+            transition: transform 0.15s ease; 
+        }
+
+        /* Efekt lekkiego zmniejszenia ikonki podczas aktywnego kliknięcia */
+        #direction-icon:active {
+            transform: scale(0.9);
+        }
+
+        p {
+            font-size: 1.2rem;
+            color: #606770;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <button id="direction-icon" title="Kliknij, aby zmienić kierunek">🔃</button>
+        <p>Kierunek gry</p>
+    </div>
+
+    <script>
+        // JavaScript osadzony w pliku HTML
+
+        // Znajdujemy naszą klikalną ikonkę na stronie po jej ID
+        const directionIcon = document.getElementById('direction-icon');
+
+        // Definiujemy ikonki emoji
+        const clockwiseIcon = '🔃'; // Zgodnie ze wskazówkami zegara
+        const counterClockwiseIcon = '🔄'; // Przeciwnie do wskazówek zegara
+
+        // Zmienna przechowująca aktualny stan (true = zgodnie z zegarem)
+        let isClockwise = true;
+
+        // Dodajemy nasłuchiwanie na kliknięcie w ikonkę
+        directionIcon.addEventListener('click', () => {
+            // Odwracamy stan (z true na false i odwrotnie)
+            isClockwise = !isClockwise;
+
+            // Używamy operatora trójargumentowego do zwięzłego zapisu:
+            // JEŻELI isClockwise jest true, USTAW clockwiseIcon, W PRZECIWNYM RAZIE USTAW counterClockwiseIcon.
+            directionIcon.textContent = isClockwise ? clockwiseIcon : counterClockwiseIcon;
+        });
+    </script>
+
+</body>
+</html>
